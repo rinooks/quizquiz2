@@ -1,99 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0508;
-  --bg-surface: #1a0e12;
-  --bg-mudang-bubble: #1f1018;
-  --bg-user-bubble: #2a1a22;
-  --color-gold: #c9a84c;
-  --color-gold-dim: #8a7535;
-  --color-red: #8b1a1a;
-  --color-red-bright: #c44040;
-  --text-primary: #e8dcc8;
-  --text-secondary: #9a8a7a;
-  --border-subtle: #3a2a32;
-}
-
-@theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-surface: var(--bg-surface);
-  --color-bg-mudang: var(--bg-mudang-bubble);
-  --color-bg-user: var(--bg-user-bubble);
-  --color-gold: var(--color-gold);
-  --color-gold-dim: var(--color-gold-dim);
-  --color-red: var(--color-red);
-  --color-red-bright: var(--color-red-bright);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-border-subtle: var(--border-subtle);
-  --font-serif-kr: "Noto Serif KR", serif;
-  --font-sans-kr: "Noto Sans KR", sans-serif;
-
-  --animate-candle-flicker: candle-flicker 3s ease-in-out infinite;
-  --animate-smoke-rise: smoke-rise 6s ease-in-out infinite;
-  --animate-fade-in-up: fade-in-up 0.4s ease-out;
-  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
-  --animate-dots: dots 1.5s ease-in-out infinite;
+  --bg-primary: #0f172a;
+  --bg-surface: #1e293b;
+  --color-blue: #3b82f6;
+  --color-blue-light: #60a5fa;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-subtle: #1e293b;
 }
 
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: "Noto Sans KR", sans-serif;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
   min-height: 100dvh;
-}
-
-/* Candle flicker animation */
-@keyframes candle-flicker {
-  0%, 100% { opacity: 0.8; transform: scale(1) translateY(0); }
-  25% { opacity: 1; transform: scale(1.05) translateY(-1px); }
-  50% { opacity: 0.7; transform: scale(0.98) translateY(1px); }
-  75% { opacity: 0.95; transform: scale(1.02) translateY(-0.5px); }
-}
-
-/* Smoke rise animation */
-@keyframes smoke-rise {
-  0% { opacity: 0; transform: translateY(0) scale(1); }
-  30% { opacity: 0.15; }
-  60% { opacity: 0.08; }
-  100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
-}
-
-/* Fade in up for messages */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Pulse glow for CTA button */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(201, 168, 76, 0.6); }
-}
-
-/* Typing dots */
-@keyframes dots {
-  0%, 20% { content: '.'; }
-  40% { content: '..'; }
-  60%, 100% { content: '...'; }
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: #334155;
   border-radius: 3px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-dim);
+  background: var(--color-blue);
 }
 
 /* Reduced motion */
@@ -103,4 +39,18 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "AI 무당 - 신령의 운세",
-  description: "AI 무당이 사주팔자를 바탕으로 당신의 운세를 봐드립니다",
+  title: "API 허브 - 국내 공개 API 추천 플랫폼",
+  description:
+    "국내에 공개된 다양한 API를 탐색하고 AI가 추천하는 서비스 아이디어를 발견하세요",
   openGraph: {
-    title: "AI 무당 - 신령의 운세",
-    description: "AI 무당이 사주팔자를 바탕으로 당신의 운세를 봐드립니다",
+    title: "API 허브 - 국내 공개 API 추천 플랫폼",
+    description:
+      "국내에 공개된 다양한 API를 탐색하고 AI가 추천하는 서비스 아이디어를 발견하세요",
     type: "website",
   },
 };
@@ -26,11 +29,14 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased min-h-screen bg-slate-900">
+        <Navbar />
+        <main>{children}</main>
+      </body>
     </html>
   );
 }
