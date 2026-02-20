@@ -1,90 +1,101 @@
 @import "tailwindcss";
 
+/* ============================================================
+ *  레퍼런스HRD 조직문화 건강검진 시스템 - 글로벌 스타일
+ *  "따뜻한 캔버스(Warm Canvas)" 디자인 테마
+ * ============================================================ */
+
 :root {
-  --bg-primary: #0a0508;
-  --bg-surface: #1a0e12;
-  --bg-mudang-bubble: #1f1018;
-  --bg-user-bubble: #2a1a22;
-  --color-gold: #c9a84c;
-  --color-gold-dim: #8a7535;
-  --color-red: #8b1a1a;
-  --color-red-bright: #c44040;
-  --text-primary: #e8dcc8;
-  --text-secondary: #9a8a7a;
-  --border-subtle: #3a2a32;
+  /* ---- 색상 팔레트 ---- */
+  --bg-warm: #FAF6F0;           /* 따뜻한 베이지 배경 */
+  --bg-card: #FFFFFF;           /* 카드 배경 (흰색) */
+  --bg-sidebar: #F5EFE6;       /* 사이드바 배경 */
+  --text-primary: #4A443F;      /* 진한 갈색/회색 텍스트 */
+  --text-secondary: #8A837B;    /* 보조 텍스트 */
+  --text-light: #B5AEA6;        /* 연한 텍스트 */
+  --accent-coral: #F78166;      /* 포인트 컬러: 산호색(코랄) */
+  --accent-orange: #FDBA74;     /* 부드러운 오렌지 */
+  --accent-green: #6BCB77;      /* 긍정/완료 컬러 */
+  --accent-blue: #6BA3CB;       /* 정보 컬러 */
+  --border-subtle: #E8E0D6;     /* 미묘한 테두리 */
+  --shadow-soft: 0 4px 24px rgba(74, 68, 63, 0.06);  /* 부드러운 그림자 */
+  --shadow-card: 0 2px 16px rgba(74, 68, 63, 0.04);  /* 카드 그림자 */
 }
 
+/* ---- Tailwind 테마 확장 ---- */
 @theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-surface: var(--bg-surface);
-  --color-bg-mudang: var(--bg-mudang-bubble);
-  --color-bg-user: var(--bg-user-bubble);
-  --color-gold: var(--color-gold);
-  --color-gold-dim: var(--color-gold-dim);
-  --color-red: var(--color-red);
-  --color-red-bright: var(--color-red-bright);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-border-subtle: var(--border-subtle);
-  --font-serif-kr: "Noto Serif KR", serif;
+  --color-warm: var(--bg-warm);
+  --color-card: var(--bg-card);
+  --color-sidebar: var(--bg-sidebar);
+  --color-txt: var(--text-primary);
+  --color-txt-secondary: var(--text-secondary);
+  --color-txt-light: var(--text-light);
+  --color-coral: var(--accent-coral);
+  --color-orange: var(--accent-orange);
+  --color-green: var(--accent-green);
+  --color-info: var(--accent-blue);
+  --color-border: var(--border-subtle);
+
   --font-sans-kr: "Noto Sans KR", sans-serif;
 
-  --animate-candle-flicker: candle-flicker 3s ease-in-out infinite;
-  --animate-smoke-rise: smoke-rise 6s ease-in-out infinite;
-  --animate-fade-in-up: fade-in-up 0.4s ease-out;
-  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
-  --animate-dots: dots 1.5s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-fade-in-up: fade-in-up 0.5s ease-out;
+  --animate-slide-in: slide-in 0.3s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+  --animate-pulse-soft: pulse-soft 2.5s ease-in-out infinite;
 }
 
+/* ---- 기본 스타일 ---- */
 body {
-  background: var(--bg-primary);
+  background: var(--bg-warm);
   color: var(--text-primary);
   font-family: "Noto Sans KR", sans-serif;
   min-height: 100dvh;
+  line-height: 1.7;
 }
 
-/* Candle flicker animation */
-@keyframes candle-flicker {
-  0%, 100% { opacity: 0.8; transform: scale(1) translateY(0); }
-  25% { opacity: 1; transform: scale(1.05) translateY(-1px); }
-  50% { opacity: 0.7; transform: scale(0.98) translateY(1px); }
-  75% { opacity: 0.95; transform: scale(1.02) translateY(-0.5px); }
+/* ---- 애니메이션 정의 ---- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Smoke rise animation */
-@keyframes smoke-rise {
-  0% { opacity: 0; transform: translateY(0) scale(1); }
-  30% { opacity: 0.15; }
-  60% { opacity: 0.08; }
-  100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
-}
-
-/* Fade in up for messages */
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Pulse glow for CTA button */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(201, 168, 76, 0.6); }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-/* Typing dots */
-@keyframes dots {
-  0%, 20% { content: '.'; }
-  40% { content: '..'; }
-  60%, 100% { content: '...'; }
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* Scrollbar styling */
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 129, 102, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(247, 129, 102, 0); }
+}
+
+/* ---- 프로그레스 바 애니메이션 ---- */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.progress-bar {
+  animation: progress-fill 0.6s ease-out;
+}
+
+/* ---- 스크롤바 스타일링 ---- */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--bg-warm);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -93,14 +104,31 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-dim);
+  background: var(--text-light);
 }
 
-/* Reduced motion */
+/* ---- 모션 감소 환경 대응 ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- 유틸리티 클래스 ---- */
+.card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-hover {
+  transition: all 0.25s ease;
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
 }
